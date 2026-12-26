@@ -1,0 +1,38 @@
+# DraftLite
+
+A lightweight 2D engineering sketchbook: easier than conventional CAD, more accurate than paper.
+
+## Run it
+
+Download `index.html` and open it in a modern web browser. No server, dependencies, build step, sign-in or internet connection is required. Alternatively, serve the file from any static web host.
+
+## Sketch a part
+
+1. Choose a drawing tool and click to place the geometry.
+2. Select a shape and edit its exact measurements in the Inspector. Dimensions are in millimeters by default; inches and centimeters are available.
+3. Double-click a displayed dimension to edit its value. Use Grid, Endpoint and Orthogonal snapping for accurate placement.
+4. Save as JSON to reopen the editable project later. The last sketch is also automatically saved locally when the browser permits local storage.
+
+### Tools
+
+- Select, drag/move, line, rectangle (with rounded corners), circle, polyline, regular polygon and text notes.
+- Edit lengths, angles, width, height, diameters, radii, positions, individual polyline vertices and segment lengths after drawing.
+- Undo/redo, duplicate, delete, pan, zoom and fit.
+
+### Exports
+
+- **JSON:** editable DraftLite project.
+- **DXF:** millimeter geometry for CAD exchange (lines, circles, polylines, arcs and text).
+- **SVG:** millimeter-sized vector geometry.
+- **PNG:** raster illustration of the geometry.
+- **PDF / Print:** dimensioned drawing through the browser’s print dialog. The print output is fit to page, not guaranteed 1:1.
+
+DraftLite is intentionally not a full parametric CAD system. Dimensions directly edit the selected geometry; separate objects do not maintain persistent constraints between each other. Editing an open polyline segment moves downstream vertices to preserve subsequent segment geometry; editing the final closing segment moves its first vertex.
+
+## Shortcuts
+
+V select · L line · R rectangle · C circle · P polyline · G polygon · T text · H pan · Enter finish polyline · Esc cancel · Space + drag pan · scroll zoom · Shift angle snapping · Ctrl+Z undo · Ctrl+Shift+Z redo · Ctrl+D duplicate · Delete delete · Ctrl+S save project.
+
+## Implementation
+
+A single dependency-free HTML file with SVG rendering and a millimeter-based JavaScript geometry model.
