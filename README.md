@@ -26,13 +26,28 @@ Download `index.html` and open it in a modern web browser. No server, dependenci
 - Attached shape labels with editable position and text size; labels follow geometry when moved or resized.
 - Light and dark modes; the moon/sun control switches themes and remembers the preference locally.
 
-### Exports
+### Export workspace
 
-- **JSON:** editable DraftLite project.
-- **DXF:** millimeter geometry for CAD exchange (lines, circles, polylines, arcs and text), with true-color outlines and text labels. Translucent fills are not exported to DXF.
-- **SVG:** millimeter-sized vector geometry with colors, fills and labels.
-- **PNG:** raster illustration of the colored geometry and labels.
-- **PDF / Print:** dimensioned drawing through the browser’s print dialog. The print output is fit to page, not guaranteed 1:1.
+Click Export for a live preview and global toggles for all labels and notes, dimensions, segment angles, object colors, fills, and grid. Export is independent of the canvas zoom and selection.
+
+- **PDF:** directly generated vector PDF, with Letter/A4/A3, portrait or landscape, margins, optional title and scale, fit-to-page or actual 1:1. Oversized 1:1 drawings are flagged rather than clipped. For physical 1:1 output, print the resulting PDF at actual size. PDF uses built-in Helvetica/WinAnsi; characters outside that character set are substituted.
+- **SVG:** true millimeter-sized vector geometry and optional annotations.
+- **DXF:** native millimeter geometry, true-color outlines, optional text labels and dimension/angle annotations as line and text entities on LABELS and DIMENSIONS layers. Fills and grid are not exported to DXF.
+- **PNG:** raster illustration, with 1600/3000/4500 px longest-side settings.
+- **JSON:** complete editable project, always retains every object and its settings.
+
+On devices with native file sharing support, the export dialog also offers Share for PDF, SVG, DXF and JSON.
+
+### iPad / Apple Pencil
+
+Use the same HTML file served over HTTPS in Safari (opening downloaded HTML from the Files preview is not guaranteed to execute JavaScript). The layout detects touch devices; use Drawing settings → Interface to switch between Automatic, Desktop and Touch/iPad manually.
+
+- Large tool buttons, collapsible inspector, touch-accessible Finish, Close shape, Cancel, Files and Multi-select controls.
+- **Auto input:** finger drawing until a Pencil is detected, after which finger gestures navigate. Choose Pencil draws or Finger draws to override.
+- Apple Pencil: tap corners or drag to make lines, rectangles, circles and regular polygons. Polylines are precise point-by-point taps. Pen pressure is not used to change CAD geometry.
+- Two fingers pan and pinch to zoom; in Pencil mode a single finger pans. Touch input is ignored while the Pencil is active to reduce accidental palm input.
+- Tap Multi-select, then tap objects; tap Done selecting, then drag with the Pencil or with a finger in Finger draws mode. The inspector allows exact editing of selected geometry.
+- Touch/Pencil handlers have been tested with simulated pointer sequences; physical iPad/Safari testing remains necessary.
 
 DraftLite is intentionally not a full parametric CAD system. Dimensions directly edit the selected geometry; separate objects do not maintain persistent constraints between each other. Editing an open polyline segment moves downstream vertices to preserve subsequent segment geometry; editing the final closing segment moves its first vertex.
 
