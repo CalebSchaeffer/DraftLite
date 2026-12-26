@@ -18,6 +18,8 @@ Download `index.html` and open it in a modern web browser. No server, dependenci
 - Select, drag/move, line, rectangle (with rounded corners), circle, polyline, regular polygon and text notes.
 - Edit lengths, angles, width, height, diameters, radii, positions, individual polyline vertices and segment lengths after drawing.
 - Undo/redo, duplicate, delete, pan, zoom and fit.
+- Shift-click to add/remove objects from a selection; drag from blank canvas to box-select; Ctrl+A or Select all selects the entire sketch. Drag any selected object to move all selected geometry together or enter the selection X/Y position. Multi-selection is temporary, not a persistent group.
+- Lines and polyline segments support horizontal, vertical, orthogonal and exact-angle drawing modes. Angles can be measured counterclockwise from +X or +Y. Near-axis drawing snaps automatically; locked directions can intersect existing edges exactly. After drawing, edit each segment length or angle, or click Horizontal/Vertical. Changing a segment's angle preserves its length and shifts downstream vertices; a closed polyline's closing geometry can change.
 - Moving objects snaps matching edges or centers independently on each axis, with temporary alignment guides. Hold Alt while dragging to bypass snapping.
 - Select an object and expand **Align to another object** to choose a reference, inspect signed clearances, center the object, or position its edges with exact gaps. These are one-time alignments, not persistent parametric constraints.
 - Per-object outline colors, custom colors and optional translucent fills for closed shapes.
