@@ -18,6 +18,8 @@ Download `index.html` and open it in a modern web browser. No server, dependenci
 - Select, drag/move, line, rectangle (with rounded corners), circle, polyline, regular polygon and text notes.
 - Edit lengths, angles, width, height, diameters, radii, positions, individual polyline vertices and segment lengths after drawing.
 - Undo/redo, duplicate, delete, pan, zoom and fit.
+- Moving objects snaps matching edges or centers independently on each axis, with temporary alignment guides. Hold Alt while dragging to bypass snapping.
+- Select an object and expand **Align to another object** to choose a reference, inspect signed clearances, center the object, or position its edges with exact gaps. These are one-time alignments, not persistent parametric constraints.
 - Per-object outline colors, custom colors and optional translucent fills for closed shapes.
 - Attached shape labels with editable position and text size; labels follow geometry when moved or resized.
 - Light and dark modes; the moon/sun control switches themes and remembers the preference locally.
