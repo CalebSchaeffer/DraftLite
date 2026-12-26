@@ -18,13 +18,16 @@ Download `index.html` and open it in a modern web browser. No server, dependenci
 - Select, drag/move, line, rectangle (with rounded corners), circle, polyline, regular polygon and text notes.
 - Edit lengths, angles, width, height, diameters, radii, positions, individual polyline vertices and segment lengths after drawing.
 - Undo/redo, duplicate, delete, pan, zoom and fit.
+- Per-object outline colors, custom colors and optional translucent fills for closed shapes.
+- Attached shape labels with editable position and text size; labels follow geometry when moved or resized.
+- Light and dark modes; the moon/sun control switches themes and remembers the preference locally.
 
 ### Exports
 
 - **JSON:** editable DraftLite project.
-- **DXF:** millimeter geometry for CAD exchange (lines, circles, polylines, arcs and text).
-- **SVG:** millimeter-sized vector geometry.
-- **PNG:** raster illustration of the geometry.
+- **DXF:** millimeter geometry for CAD exchange (lines, circles, polylines, arcs and text), with true-color outlines and text labels. Translucent fills are not exported to DXF.
+- **SVG:** millimeter-sized vector geometry with colors, fills and labels.
+- **PNG:** raster illustration of the colored geometry and labels.
 - **PDF / Print:** dimensioned drawing through the browser’s print dialog. The print output is fit to page, not guaranteed 1:1.
 
 DraftLite is intentionally not a full parametric CAD system. Dimensions directly edit the selected geometry; separate objects do not maintain persistent constraints between each other. Editing an open polyline segment moves downstream vertices to preserve subsequent segment geometry; editing the final closing segment moves its first vertex.
