@@ -15,7 +15,8 @@ jobs:
       - name: Download standalone file at the triggering commit
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/index.html?ref=$GITHUB_SHA" > index.html
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/index.html?ref=$GITHUB_SHA" > index.html
       - name: Check standalone file
         run: |
           test -s index.html
