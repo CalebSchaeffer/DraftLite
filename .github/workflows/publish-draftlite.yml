@@ -12,9 +12,10 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Download standalone file at the triggering commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/index.html?ref=$GITHUB_SHA" > index.html
       - name: Check standalone file
         run: |
           test -s index.html
@@ -25,8 +26,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git tag --list)" ]; then
-            gh release create v0.1.0 index.html --target "$GITHUB_SHA" --title "DraftLite v0.1.0" --notes "Sketch 2D parts with editable dimensions and snapping. Save editable projects as JSON. Download index.html and open it in a modern browser to work offline."
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/tags" --jq length)
+          if [ "$tags" = 0 ]; then
+            gh release create -R "$GITHUB_REPOSITORY" v0.1.0 index.html --target "$GITHUB_SHA" --title "DraftLite v0.1.0" --notes "Sketch 2D parts with editable dimensions and snapping. Save editable projects as JSON. Download index.html and open it in a modern browser to work offline."
           fi
       - uses: actions/configure-pages@v5
         with:
